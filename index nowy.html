@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Uczelnia Biznesu i Nauk Stosowanych "Varsovia"</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --primary:#0F2A56;      /* granat akademicki */
+      --primary-600:#123468;
+      --accent:#CFA046;       /* złoto */
+      --bg:#0A1224;           /* tło hero */
+      --muted:#6B7280;
+      --success:#10b981;
+      --danger:#ef4444;
+      --info:#3b82f6;
+      --dark:#0f172a;
+      --light:#f8fafc;
+    }
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      color:#111827;background:#ffffff;
+    }
+    /* NAVBAR */
+    .navbar{
+      backdrop-filter:saturate(180%) blur(10px);
+      background:rgba(255,255,255,.9);
+      border-bottom:1px solid #e5e7eb;
+    }
+    .navbar-brand{display:flex;align-items:center;gap:.75rem;color:var(--primary);font-weight:800;letter-spacing:.3px;}
+    .nav-link{font-weight:600;color:#374151;}
+    .nav-link:hover,.nav-link.active{color:var(--primary);}
+    .logo-svg{width:44px;height:44px;}
+    /* HERO */
+    .hero{
+      position:relative;color:#fff;min-height:88vh;display:flex;align-items:center;
+      background: radial-gradient(1200px 600px at 10% 20%, #142446 0%, var(--bg) 45%, #070c18 100%);
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;
+      background:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+      opacity:.12;mix-blend:screen;
+    }
+    .hero-content{position:relative;z-index:1;text-align:center;}
+    .hero .badge{
+      background: rgba(207,160,70,.18);color:#fff;border:1px solid rgba(207,160,70,.45);
+      padding:.6rem .9rem;border-radius:999px;font-weight:700;
+    }
+    .hero h1{font-size: clamp(2.2rem, 5vw, 4.2rem);line-height:1.1;font-weight:900;margin-top:1rem;}
+    .hero p.lead{color:#d1d5db;max-width:1000px;margin:0 auto;}
+    .btn-primary{background:var(--primary);border-color:var(--primary);}
+    .btn-primary:hover{background:var(--primary-600);border-color:var(--primary-600);}
+    .btn-accent{background:var(--accent);border-color:var(--accent);color:#111827;font-weight:800;}
+    .btn-accent:hover{filter:brightness(.95);}
+    /* SECTIONS */
+    section{scroll-margin-top:90px;}
+    .section-title{font-weight:900;color:var(--primary);letter-spacing:.3px;}
+    .section-subtitle{color:#4b5563;}
+    /* CARDS / PROGRAMS */
+    .program-card{
+      border:none;border-radius:16px;background:#fff;
+      box-shadow:0 14px 36px rgba(17,24,39,.08);transition:transform .25s ease, box-shadow .25s ease;
+      height:100%;
+    }
+    .program-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(17,24,39,.12);}
+    .program-icon{
+      width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;
+    }
+    .icon-green{background:#10b981;}
+    .icon-red{background:#ef4444;}
+    .icon-blue{background:#3b82f6;}
+    .icon-purple{background:#8b5cf6;}
+    .icon-amber{background:#CFA046;color:#111827;}
+    .icon-teal{background:#14b8a6;}
+    .icon-slate{background:#64748b;}
+    .icon-rose{background:#f43f5e;}
+    /* FEATURES */
+    .feature{
+      background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:26px;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .feature:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(17,24,39,.08);}
+    /* PARTNERS */
+    .partners{
+      background:linear-gradient(180deg,#f8fafc 0%,#ffffff 100%);border-radius:18px;padding:28px;border:1px solid #e5e7eb;
+    }
+    .partners img{filter:grayscale(100%);opacity:.7;transition:all .2s ease;}
+    .partners img:hover{filter:grayscale(0%);opacity:1;}
+    /* GALLERY */
+    .gallery img{border-radius:14px;box-shadow:0 10px 26px rgba(17,24,39,.1);transition:transform .3s ease;}
+    .gallery img:hover{transform:scale(1.02);}
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:2rem;}
+    .timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:3px;background:#e5e7eb;border-radius:3px;}
+    .timeline-item{position:relative;padding:8px 0 8px 28px;}
+    .timeline-item::before{content:"";position:absolute;left:4px;top:10px;width:18px;height:18px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+    /* DOWNLOADS */
+    .download-card{border:1px dashed #e5e7eb;border-radius:12px;padding:16px;background:#fafafa;}
+    /* FOOTER */
+    footer{background:#0f172a;color:#cbd5e1;}
+    footer a{color:#e2e8f0;text-decoration:none;}
+    footer a:hover{color:#fff;text-decoration:underline;}
+    /* UTILS */
+    .bg-faint{background:#fafafa;}
+    .rounded-16{border-radius:16px;}
+    .shadow-soft{box-shadow:0 12px 30px rgba(17,24,39,.08);}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <!-- Profesjonalne logo SVG -->
+        <svg class="logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- tarcza -->
+          <path d="M32 6c11 0 22 4 22 4v18c0 14-11 22-22 26-11-4-22-12-22-26V10s11-4 22-4z" fill="#0F2A56"/>
+          <!-- księga -->
+          <rect x="18" y="20" width="28" height="18" rx="2" fill="#CFA046"/>
+          <path d="M18 20h28v4H18z" fill="#b68b36"/>
+          <!-- gwiazda -->
+          <path d="M32 16l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.9L32 16z" fill="#ffffff" opacity=".85"/>
+          <!-- liście laurowe -->
+          <path d="M12 34c4-2 6-6 6-10M10 38c5-2 7-7 7-12" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M52 34c-4-2-6-6-6-10M54 38c-5-2-7-7-7-12" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        Uczelnia Varsovia
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#o-nas" class="nav-link active">O nas</a></li>
+          <li class="nav-item"><a href="#kierunki" class="nav-link">Kierunki</a></li>
+          <li class="nav-item"><a href="#wydarzenia" class="nav-link">Wydarzenia</a></li>
+          <li class="nav-item"><a href="#galeria" class="nav-link">Galeria</a></li>
+          <li class="nav-item"><a href="#rekrutacja" class="nav-link">Rekrutacja</a></li>
+          <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
+          <li class="nav-item"><a href="#kontakt" class="nav-link">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="badge"><i class="bi bi-award me-2"></i>Akredytowana uczelnia biznesu i nauk stosowanych</span>
+      <h1 class="mt-3">Przyszłość zaczyna się tutaj.</h1>
+      <p class="lead mt-3">
+        Varsovia łączy naukę, biznes i technologię. Praktyczne programy, międzynarodowe standardy,
+        wykładowcy z doświadczeniem i realne projekty z partnerami.
+      </p>
+      <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+        <a href="#rekrutacja" class="btn btn-accent btn-lg"><i class="bi bi-pencil-square me-2"></i> Aplikuj teraz</a>
+        <a href="#kierunki" class="btn btn-primary btn-lg"><i class="bi bi-grid-3x3-gap-fill me-2"></i> Zobacz kierunki</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- O NAS -->
+    <section id="o-nas" class="container py-5">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-6">
+          <h2 class="section-title mb-3">Kim jesteśmy?</h2>
+          <p class="section-subtitle mb-3">
+            Uczelnia Biznesu i Nauk Stosowanych „Varsovia” w Warszawie oferuje nowoczesne, praktyczne kształcenie
+            ukierunkowane na rynek pracy. Łączymy solidną bazę teoretyczną z projektami realizowanymi we współpracy
+            z biznesem, samorządem i instytucjami publicznymi.
+          </p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Programy konsultowane z pracodawcami</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Staże, laboratoria projektowe i hackathony</li>
+            <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i> Indywidualne ścieżki rozwoju i mentoring</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="feature">
+            <div class="row g-4 text-center">
+              <div class="col-6"><h3 class="mb-0">8</h3><span class="text-muted">Wydziałów</span></div>
+              <div class="col-6"><h3 class="mb-0">120+</h3><span class="text-muted">Partnerów</span></div>
+              <div class="col-6"><h3 class="mb-0">25</h3><span class="text-muted">Laboratoriów</span></div>
+              <div class="col-6"><h3 class="mb-0">95%</h3><span class="text-muted">Absolwentów w pracy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KIERUNKI -->
+    <section id="kierunki" class="container py-5">
+      <h2 class="section-title text-center mb-2">Nasze kierunki studiów</h2>
+      <p class="section-subtitle text-center mb-4">Studia I i II stopnia, jednolite magisterskie oraz programy podyplomowe</p>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        <!-- Zarządzanie -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-green me-3"><i class="bi bi-bar-chart"></i></div>
+              <div>
+                <h5 class="mb-0">Zarządzanie (I/II stopień)</h5>
+                <small class="text-muted">Marketing cyfrowy, Project Management, HRBP</small>
+              </div>
+            </div>
+            <p>Kompetencje menedżerskie, analityka biznesowa, transformacja cyfrowa i przywództwo.</p>
+            <div class="d-flex gap-2">
+              <a href="zarzadzanie.html" class="btn btn-outline-success btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Informatyka -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-red me-3"><i class="bi bi-cpu"></i></div>
+              <div>
+                <h5 class="mb-0">Informatyka (I stopień – inż.)</h5>
+                <small class="text-muted">Aplikacje webowe, AI, DevOps, Cybersec</small>
+              </div>
+            </div>
+            <p>Silne podstawy CS, nowoczesne stacki, chmura, bezpieczeństwo i praktyczne projekty.</p>
+            <div class="d-flex gap-2">
+              <a href="informatyka.html" class="btn btn-outline-danger btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Finanse i rachunkowość -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-blue me-3"><i class="bi bi-cash-stack"></i></div>
+              <div>
+                <h5 class="mb-0">Finanse i rachunkowość (I stopień)</h5>
+                <small class="text-muted">Analiza, kontroling, bankowość</small>
+              </div>
+            </div>
+            <p>Analityka finansowa, rachunkowość zarządcza, rynki kapitałowe i systemy ERP.</p>
+            <div class="d-flex gap-2">
+              <a href="finanse.html" class="btn btn-outline-primary btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Psychologia -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-purple me-3"><i class="bi bi-people"></i></div>
+              <div>
+                <h5 class="mb-0">Psychologia (jednolite)</h5>
+                <small class="text-muted">Praca, zdrowia, kliniczna</small>
+              </div>
+            </div>
+            <p>Diagnoza i wsparcie, psychologia organizacji, badania i praktyki kliniczne.</p>
+            <div class="d-flex gap-2">
+              <a href="psychologia.html" class="btn btn-outline-secondary btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Logistyka -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-teal me-3"><i class="bi bi-truck"></i></div>
+              <div>
+                <h5 class="mb-0">Logistyka (I stopień)</h5>
+                <small class="text-muted">Supply chain, transport, ERP</small>
+              </div>
+            </div>
+            <p>Planowanie i optymalizacja łańcuchów dostaw, technologie magazynowe, spedycja.</p>
+            <div class="d-flex gap-2">
+              <a href="logistyka.html" class="btn btn-outline-info btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Prawo -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-amber me-3"><i class="bi bi-balance-scale"></i></div>
+              <div>
+                <h5 class="mb-0">Prawo (jednolite)</h5>
+                <small class="text-muted">Gospodarcze, nowych technologii, compliance</small>
+              </div>
+            </div>
+            <p>Dogmatyka prawa, nowoczesne regulacje, zajęcia praktyczne i kliniki prawa.</p>
+            <div class="d-flex gap-2">
+              <a href="prawo.html" class="btn btn-outline-dark btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Marketing -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-rose me-3"><i class="bi bi-megaphone"></i></div>
+              <div>
+                <h5 class="mb-0">Marketing (I/II stopień)</h5>
+                <small class="text-muted">Strategia, branding, analityka</small>
+              </div>
+            </div>
+            <p>Budowanie marek, dane w marketingu, performance i content marketing.</p>
+            <div class="d-flex gap-2">
+              <a href="marketing.html" class="btn btn-outline-danger btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Data Science -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-slate me-3"><i class="bi bi-graph-up-arrow"></i></div>
+              <div>
+                <h5 class="mb-0">Data Science (II stopień)</h5>
+                <small class="text-muted">ML, Big Data, MLOps</small>
+              </div>
+            </div>
+            <p>Uczenie maszynowe, inżynieria danych, chmura i wdrożenia modeli.</p>
+            <div class="d-flex gap-2">
+              <a href="data-science.html" class="btn btn-outline-primary btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Cyberbezpieczeństwo -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-red me-3"><i class="bi bi-shield-lock"></i></div>
+              <div>
+                <h5 class="mb-0">Cyberbezpieczeństwo (podyplomowe)</h5>
+                <small class="text-muted">SOC, pentesting, forensics</small>
+              </div>
+            </div>
+            <p>Standardy bezpieczeństwa, analiza incydentów, testy penetracyjne, praktyki w SOC.</p>
+            <div class="d-flex gap-2">
+              <a href="cybersecurity.html" class="btn btn-outline-danger btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Pedagogika -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-green me-3"><i class="bi bi-book"></i></div>
+              <div>
+                <h5 class="mb-0">Pedagogika (I stopień)</h5>
+                <small class="text-muted">Wczesnoszkolna, resocjalizacja, doradztwo</small>
+              </div>
+            </div>
+            <p>Metodyka, psychologia edukacji, praca z grupą, praktyki w placówkach.</p>
+            <div class="d-flex gap-2">
+              <a href="pedagogika.html" class="btn btn-outline-success btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Ekonomia -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-blue me-3"><i class="bi bi-currency-exchange"></i></div>
+              <div>
+                <h5 class="mb-0">Ekonomia (I/II stopień)</h5>
+                <small class="text-muted">Makro, mikro, polityka gospodarcza</small>
+              </div>
+            </div>
+            <p>Modelowanie ekonomiczne, rynek pracy, polityki publiczne i analiza danych.</p>
+            <div class="d-flex gap-2">
+              <a href="ekonomia.html" class="btn btn-outline-primary btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Analityka biznesowa -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-slate me-3"><i class="bi bi-bar-chart-line"></i></div>
+              <div>
+                <h5 class="mb-0">Analityka biznesowa (II stopień)</h5>
+                <small class="text-muted">BI, wizualizacja, SQL, Python</small>
+              </div>
+            </div>
+            <p>Systemy BI, dashboardy, ETL, modelowanie procesów i analityka produktowa.</p>
+            <div class="d-flex gap-2">
+              <a href="analityka.html" class="btn btn-outline-primary btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+        <!-- Zarządzanie projektami (podyplomowe) -->
+        <div class="col">
+          <div class="program-card p-3 h-100">
+            <div class="d-flex align-items-center mb-3">
+              <div class="program-icon icon-amber me-3"><i class="bi bi-kanban"></i></div>
+              <div>
+                <h5 class="mb-0">Zarządzanie projektami (podyplomowe)</h5>
+                <small class="text-muted">PMI, Agile/Scrum, PRINCE2</small>
+              </div>
+            </div>
+            <p>Metody, narzędzia i praktyki prowadzenia projektów, certyfikacje i case studies.</p>
+            <div class="d-flex gap-2">
+              <a href="pm.html" class="btn btn-outline-dark btn-sm">Więcej</a>
+              <a href="#rekrutacja" class="btn btn-outline-secondary btn-sm">Aplikuj</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WYDARZENIA / NEWS -->
+    <section id="wydarzenia" class="container py-5">
+      <h2 class="section-title text-center mb-2">Aktualności i wydarzenia</h2>
+      <p class="section-subtitle text-center mb-4">Konferencje, dni otwarte, rekrutacja, staże</p>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="feature h-100">
+            <h5><i class="bi bi-mic me-2 text-primary"></i> Konferencja „AI w biznesie”</h5>
+            <p>Panel ekspertów, warsztaty MLOps, prezentacje case studies z partnerami.</p>
+            <small class="text-muted">12–13 marca, Aula Główna</small>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature h-100">
+            <h5><i class="bi bi-door-open me-2 text-primary"></i> Dzień Otwarty Varsovia</h5>
+            <p>Zwiedzanie laboratoriów, spotkania z kadrą i studentami, konsultacje rekrutacyjne.</p>
+            <small class="text-muted">24 kwietnia, Kampus Warszawa</small>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="feature h-100">
+            <h5><i class="bi bi-briefcase me-2 text-primary"></i> Program Stażowy</h5>
+            <p>Oferty staży od partnerów: bankowość, IT, marketing, logistyka.</p>
+            <small class="text-muted">Aplikacje: cały rok</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- OŚ CZASU REKRUTACJI -->
+      <div class="row mt-4">
+        <div class="col-lg-8 mx-auto">
+          <div class="timeline bg-faint rounded-16 shadow-soft p-3">
+            <h6 class="text-uppercase text-muted mb-3">Oś czasu rekrutacji</h6>
+            <div class="timeline-item">
+              <strong>Rejestracja online</strong><br><small class="text-muted">Od 1 maja</small>
+            </div>
+            <div class="timeline-item">
+              <strong>Weryfikacja dokumentów</strong><br><small class="text-muted">Na bieżąco</small>
+            </div>
+            <div class="timeline-item">
+              <strong>Decyzje komisji</strong><br><small class="text-muted">Do 7 dni od złożenia</small>
+            </div>
+            <div class="timeline-item">
+              <strong>Immatrykulacja</strong><br><small class="text-muted">Wrzesień</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="container py-5">
+      <h2 class="section-title text-center mb-2">Galeria kampusu</h2>
+      <p class="section-subtitle text-center mb-4">Przestrzenie do nauki, pracy zespołowej i innowacji</p>
+      <div class="row gallery g-3">
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" alt="Biblioteka" class="img-fluid"/></div>
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=800&auto=format&fit=crop" alt="Laboratorium" class="img-fluid"/></div>
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=800&auto=format&fit=crop" alt="Aula" class="img-fluid"/></div>
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1554774853-b414d2a2ee3f?q=80&w=800&auto=format&fit=crop" alt="Przestrzeń coworking" class="img-fluid"/></div>
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=800&auto=format&fit=crop" alt="Kampus" class="img-fluid"/></div>
+        <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?q=80&w=800&auto=format&fit=crop" alt="Laboratorium komputerowe" class="img-fluid"/></div>
+      </div>
+    </section>
+
+    <!-- REKRUTACJA + ZAŁĄCZNIKI DO POBRANIA -->
+    <section id="rekrutacja" class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="feature h-100">
+            <h3 class="mb-2">Zostań studentem Varsovii</h3>
+            <p class="text-muted mb-3">Rekrutacja na rok akademicki 2025/2026 jest otwarta. Aplikuj online – to zajmie kilka minut.</p>
+            <ol class="mb-4">
+              <li>Wypełnij formularz online</li>
+              <li>Dołącz wymagane dokumenty</li>
+              <li>Oczekuj na decyzję komisji</li>
+            </ol>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="#" class="btn btn-accent btn-lg"><i class="bi bi-file-earmark-text me-2"></i> Rozpocznij aplikację</a>
+              <button class="btn btn-outline-primary btn-lg" data-bs-toggle="modal" data-bs-target="#consultModal"><i class="bi bi-chat-dots me-2"></i> Umów konsultację</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="feature h-100">
+            <h5 class="mb-3">Dokumenty i załączniki do pobrania</h5>
+            <div class="download-card mb-2 d-flex align-items-center justify-content-between">
+              <div><i class="bi bi-filetype-pdf me-2 text-danger"></i> Regulamin rekrutacji (PDF)</div>
+              <a href="#" class="btn btn-sm btn-outline-secondary">Pobierz</a>
+            </div>
+            <div class="download-card mb-2 d-flex align-items-center justify-content-between">
+              <div><i class="bi bi-filetype-doc me-2 text-primary"></i> Wzór podania o przyjęcie (DOCX)</div>
+              <a href="#" class="btn btn-sm btn-outline-secondary">Pobierz</a>
+            </div>
+            <div class="download-card mb-2 d-flex align-items-center justify-content-between">
+              <div><i class="bi bi-filetype-pdf me-2 text-danger"></i> Opłaty i harmonogram (PDF)</div>
+              <a href="#" class="btn btn-sm btn-outline-secondary">Pobierz</a>
+            </div>
+            <div class="download-card d-flex align-items-center justify-content-between">
+              <div><i class="bi bi-filetype-xlsx me-2 text-success"></i> Wymagania kierunków (XLSX)</div>
+              <a href="#" class="btn btn-sm btn-outline-secondary">Pobierz</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERZY -->
+    <section class="container py-5">
+      <div class="partners text-center">
+        <div class="row row-cols-2 row-cols-md-4 g-3 align-items-center">
+          <div class="col"><img src="https://dummyimage.com/160x48/ededed/777.png&text=Partner+A" alt="Partner A" class="img-fluid"/></div>
+          <div class="col"><img src="https://dummyimage.com/160x48/ededed/777.png&text=Partner+B" alt="Partner B" class="img-fluid"/></div>
+          <div class="col"><img src="https://dummyimage.com/160x48/ededed/777.png&text=Partner+C" alt="Partner C" class="img-fluid"/></div>
+          <div class="col"><img src="https://dummyimage.com/160x48/ededed/777.png&text=Partner+D" alt="Partner D" class="img-fluid"/></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container py-5">
+      <h2 class="section-title text-center mb-2">Najczęściej zadawane pytania</h2>
+      <p class="section-subtitle text-center mb-4">Krótko i konkretnie</p>
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="accordion" id="faqAcc">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1">Jakie są terminy rekrutacji?</button>
+              </h2>
+              <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Rekrutacja trwa od 1 maja do wyczerpania miejsc. Decyzje komisji są wydawane w ciągu 7 dni od złożenia dokumentów.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2">Czy są dostępne stypendia?</button>
+              </h2>
+              <div id="a2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Tak, oferujemy stypendia socjalne, naukowe oraz programy wsparcia dla najlepszych studentów.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a3">Czy uczelnia współpracuje z biznesem?</button>
+              </h2>
+              <div id="a3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Tak, mamy ponad 120 partnerów biznesowych i publicznych. Realizujemy wspólne projekty, staże i warsztaty.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="q4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a4">Czy są zajęcia w języku angielskim?</button>
+              </h2>
+              <div id="a4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                <div class="accordion-body">Wybrane moduły i całe programy (np. Data Science) prowadzone są w języku angielskim.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="container py-5">
+      <div class="feature">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <h4 class="mb-2">Dołącz do newslettera Varsovia</h4>
+            <p class="text-muted mb-0">Aktualności, wydarzenia, rekrutacja i oferty staży prosto na Twój e-mail.</p>
+          </div>
+          <div class="col-lg-4">
+            <form class="d-flex gap-2">
+              <input type="email" class="form-control" placeholder="Twój adres e-mail" required>
+              <button class="btn btn-primary" type="submit"><i class="bi bi-envelope-plus"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA + KONTAKT -->
+    <section id="kontakt" class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="feature h-100">
+            <h5><i class="bi bi-geo-alt text-primary me-2"></i> Kontakt</h5>
+            <p class="mb-1">Uczelnia Biznesu i Nauk Stosowanych "Varsovia"</p>
+            <p class="mb-1">ul. Akademicka 10, 00-001 Warszawa</p>
+            <p class="mb-1">📞 +48 123 456 789</p>
+            <p class="mb-3">✉️ rekrutacja@varsovia.edu.pl</p>
+            <div class="d-flex gap-3">
+              <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-facebook me-1"></i> Facebook</a>
+              <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-linkedin me-1"></i> LinkedIn</a>
+              <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-youtube me-1"></i> YouTube</a>
+              <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-instagram me-1"></i> Instagram</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="feature h-100">
+            <h5 class="mb-3">Mapa kampusu</h5>
+            <div class="ratio ratio-16x9 rounded-16 overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10218.0!2d21.0122!3d52.2297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc6c0a0f1f0f%3A0x0!2sWarszawa!5e0!3m2!1spl!2spl!4v1700000000000"
+                style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center mb-2">
+            <svg class="logo-svg me-2" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M32 6c11 0 22 4 22 4v18c0 14-11 22-22 26-11-4-22-12-22-26V10s11-4 22-4z" fill="#0F2A56"/>
+              <rect x="18" y="20" width="28" height="18" rx="2" fill="#CFA046"/>
+              <path d="M18 20h28v4H18z" fill="#b68b36"/>
+            </svg>
+            <strong>Uczelnia Biznesu i Nauk Stosowanych „Varsovia”</strong>
+          </div>
+          <p class="mb-1">ul. Akademicka 10, 00-001 Warszawa</p>
+          <p class="mb-1">📞 +48 123 456 789</p>
+          <p class="mb-0">✉️ rekrutacja@varsovia.edu.pl</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="text-white mb-3">Nawigacja</h6>
+          <ul class="list-unstyled">
+            <li><a href="#o-nas">O nas</a></li>
+            <li><a href="#kierunki">Kierunki</a></li>
+            <li><a href="#wydarzenia">Wydarzenia</a></li>
+            <li><a href="#rekrutacja">Rekrutacja</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white mb-3">Materiały</h6>
+          <ul class="list-unstyled">
+            <li><a href="#">Polityka prywatności</a></li>
+            <li><a href="#">Regulamin</a></li>
+            <li><a href="#">Biuro karier</a></li>
+            <li><a href="#">Samorząd studencki</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4"/>
+      <div class="d-flex justify-content-between small">
+        <span>&copy; 2025 Varsovia. Wszelkie prawa zastrzeżone.</span>
+        <span><a href="#" class="me-3">Dostępność cyfrowa</a><a href="#">Mapa serwisu</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Konsultacja -->
+  <div class="modal fade" id="consultModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-chat-dots me-2 text-primary"></i> Umów konsultację rekrutacyjną</h5>
+          <button class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Imię i nazwisko</label>
+              <input type="text" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Wybrany kierunek</label>
+              <select class="form-select" required>
+                <option value="">Wybierz…</option>
+                <option>Zarządzanie</option>
+                <option>Informatyka</option>
+                <option>Finanse i rachunkowość</option>
+                <option>Psychologia</option>
+                <option>Logistyka</option>
+                <option>Prawo</option>
+                <option>Marketing</option>
+                <option>Data Science</option>
+                <option>Cyberbezpieczeństwo</option>
+                <option>Pedagogika</option>
+                <option>Ekonomia</option>
+                <option>Analityka biznesowa</option>
+                <option>Zarządzanie projektami</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Wiadomość</label>
+              <textarea class="form-control" rows="3" placeholder="Krótko opisz pytanie…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Wyślij zgłoszenie</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap & UX JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Aktywna pozycja menu przy scrollu
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".navbar .nav-link");
+    const activateLink = (id) => navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href")==="#" + id));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) activateLink(e.target.id); });
+    },{rootMargin:"-40% 0px -50% 0px",threshold:0.01});
+    sections.forEach(s=>observer.observe(s));
+
+    // Newsletter (demo)
+    document.querySelectorAll('form').forEach(f=>{
+      f.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        alert('Dziękujemy! Formularz został wysłany.');
+      });
+    });
+  </script>
+</body>
+</html>
